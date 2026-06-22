@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A flower craft product created using pipe cleaners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "discount": { "type": "number" },
+        "category": { "type": "string", "enum": ["Ready Bouquets", "DIY Flower Kits", "Pipe Cleaner Supplies", "Desk Decor"] },
+        "images": { "type": "array" },
+        "stock": { "type": "integer" },
+        "isBestSeller": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "price", "category", "images"]
+    },
+    "CustomRequest": {
+      "title": "CustomRequest",
+      "description": "A request for a bespoke handcrafted flower design.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "budget": { "type": "string" },
+        "deliveryDate": { "type": "string" },
+        "description": { "type": "string" },
+        "referenceImages": { "type": "array" },
+        "status": { "type": "string", "enum": ["Pending", "Quoted", "Accepted", "Rejected", "Completed"] },
+        "quotationText": { "type": "string" },
+        "quotationPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "email", "budget", "deliveryDate", "description", "status"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A single-item custom direct order for a product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productImage": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "totalPrice": { "type": "number" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["Cash On Delivery", "UPI", "Razorpay"] },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Shipped", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "quantity", "totalPrice", "customerName", "customerPhone", "customerEmail", "customerAddress", "paymentMethod", "status"]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter subscriber email.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A flower product review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "customerName", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Catalog of pipe cleaner flowers."
+    },
+    "customRequests": {
+      "schema": "CustomRequest",
+      "description": "Bespoke design inquiries from customers."
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Individual product orders placed by customers."
+    },
+    "subscribers": {
+      "schema": "Subscriber",
+      "description": "Emails for newsletters."
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Product ratings and reviews."
+    }
+  }
+}

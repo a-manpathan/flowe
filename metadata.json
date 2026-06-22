@@ -1,0 +1,6 @@
+{
+  "name": "Handmade Flower Store",
+  "description": "E-commerce platform for handcrafted pipe-cleaner flowers, bouquets, DIY kits, and custom design requests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
